@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="d-flex justify-content-between"><h2>Patients</h2><a href="/patients/add/" class="btn btn-primary">Add Patient</a></div>
+<table class="table table-striped mt-3"><tr><th>Name</th><th>Age</th><th>Zipcode</th><th>Disease</th><th>Action</th></tr>
+{% for p in patients %}<tr><td>{{p.name}}</td><td>{{p.age}}</td><td>{{p.zipcode}}</td><td>{{p.disease}}</td><td><a href="/patients/edit/{{p.id}}/" class="btn btn-sm btn-warning">Edit</a> <a href="/patients/delete/{{p.id}}/" class="btn btn-sm btn-danger">Delete</a></td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Dashboard</h1>
+<div class="row g-4">
+<div class="col-md-4"><div class="card bg-primary text-white"><div class="card-body"><h3>{{patients}}</h3><p>Total Patients</p></div></div></div>
+<div class="col-md-4"><div class="card bg-success text-white"><div class="card-body"><h3>{{appointments}}</h3><p>Appointments</p></div></div></div>
+<div class="col-md-4"><div class="card bg-dark text-white"><div class="card-body"><a class="btn btn-warning" href="/patients/add/">Add Patient</a></div></div></div>
+</div>
+<h3 class="mt-5">Recent Patients</h3>
+<table class="table table-bordered"><tr><th>Name</th><th>Zipcode</th><th>Disease</th></tr>
+{% for p in recent_patients %}<tr><td>{{p.name}}</td><td>{{p.zipcode}}</td><td>{{p.disease}}</td></tr>{% endfor %}
+</table>
+{% endblock %}

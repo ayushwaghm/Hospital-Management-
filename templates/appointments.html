@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="d-flex justify-content-between"><h2>Appointments</h2><a href="/appointments/add/" class="btn btn-primary">New Appointment</a></div>
+<table class="table mt-3"><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Notes</th></tr>
+{% for a in appointments %}<tr><td>{{a.patient}}</td><td>{{a.doctor}}</td><td>{{a.appointment_date}}</td><td>{{a.notes}}</td></tr>{% endfor %}
+</table>
+{% endblock %}
